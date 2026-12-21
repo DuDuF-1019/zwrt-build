@@ -130,13 +130,13 @@ jobs:
           make defconfig
 
           echo "===== 关键配置核对 ====="
-          grep -E "^CONFIG_(TARGET_zte_zx279133_DEVICE_star_sg350h|TARGET_ROOTFS_SQUASHFS|TARGET_ROOTFS_INITRAMFS|TARGET_ROOTFS_INITRAMFS_SEPARATE|PACKAGE_ca-bundle|PACKAGE_ip-full|PACKAGE_nftables-json|PACKAGE_kmod-npu-tun|PACKAGE_luci-app-zte-iptv|PACKAGE_luci-app-zte-mesh|PACKAGE_luci-app-autoreboot|PACKAGE_luci-app-lumen|PACKAGE_luci-app-wol|PACKAGE_luci-app-prism|DEVEL|CCACHE|ALL_KMODS)" .config || true
+          grep -E "^CONFIG_(TARGET_zte_zx279133_DEVICE_star_sg350h|TARGET_ROOTFS_SQUASHFS|TARGET_ROOTFS_INITRAMFS|TARGET_ROOTFS_INITRAMFS_SEPARATE|PACKAGE_ca-bundle|PACKAGE_ip-full|PACKAGE_nftables-json|PACKAGE_kmod-npu-tun|PACKAGE_luci-app-zte-iptv|PACKAGE_luci-app-zmesh|PACKAGE_zmeshd|PACKAGE_luci-app-autoreboot|PACKAGE_luci-app-lumen|PACKAGE_luci-app-wol|PACKAGE_luci-app-prism|DEVEL|CCACHE|ALL_KMODS)" .config || true
 
           # 硬断言：目标机型 / 关键依赖 / 指定插件缺失就立刻失败，不白跑几小时
           grep -q "^CONFIG_TARGET_zte_zx279133_DEVICE_star_sg350h=y" .config
           for pkg in ca-bundle ip-full nftables-json kmod-npu-tun \
                      luci-app-autoreboot luci-app-lumen luci-app-wol luci-app-prism \
-                     luci-app-zte-iptv luci-app-zte-mesh; do
+                     luci-app-zte-iptv luci-app-zmesh zmeshd; do
             grep -q "^CONFIG_PACKAGE_${pkg}=y" .config || {
               echo "::error::缺少 CONFIG_PACKAGE_${pkg}=y，构建中止"
               exit 1
